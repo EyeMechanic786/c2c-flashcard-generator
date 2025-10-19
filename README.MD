@@ -1,104 +1,191 @@
-# Describe
-I want to create a web application that allows users to paste text ina textbox that is copied from a medical notes website or wikis. The user cliks a button and AI generates a set of flashcards with questions and answers. They can choose to save these flashcards to a side-bar for later sue. The flashcards have questions on the front and the answers on the back. The users can choose to export their saved flashcrads to Anki.
+# 🧠 C2C Flashcard Generator
 
-# Technology Stack
+[![GitHub](https://img.shields.io/github/license/EyeMechanic786/c2c-flashcard-generator)](https://github.com/EyeMechanic786/c2c-flashcard-generator/blob/main/LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-43853D?logo=node.js&logoColor=white)](https://nodejs.org/)
 
-## Frontend
-- **React** - Modern UI library for building user interfaces
-- **Node.js** - JavaScript runtime for backend development
+> **AI-powered medical flashcard generator with seamless Anki export**
 
-## Styling
+Transform medical notes into intelligent flashcards using OpenAI's GPT-3.5-turbo, save them persistently, and export directly to Anki for efficient studying.
+
+## ✨ Features
+
+- 🤖 **AI-Powered Generation** - Uses OpenAI GPT-3.5-turbo for intelligent flashcard creation
+- 🎨 **Modern UI** - Beautiful interface with Tailwind CSS + DaisyUI components
+- 🌈 **Theme Support** - Multiple themes (Light, Cupcake, Corporate)
+- 💾 **Persistent Storage** - Supabase database integration with local fallback
+- 📤 **Anki Export** - Direct import into Anki with proper formatting
+- ✏️ **Full CRUD** - Save, edit, delete flashcards with real-time updates
+- 📱 **Responsive Design** - Works perfectly on desktop and mobile
+- 🛡️ **Error Handling** - Comprehensive error management and user feedback
+- 🔒 **Type Safety** - Built with TypeScript for reliable development
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js (v16 or higher)
+- OpenAI API key
+- Supabase account (optional)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/EyeMechanic786/c2c-flashcard-generator.git
+cd c2c-flashcard-generator
+
+# Install dependencies
+cd backend && npm install
+cd ../frontend && npm install
+
+# Configure environment variables
+cd ../backend
+cp env.example env.local
+# Edit env.local with your API keys
+
+# Start development servers
+# Terminal 1 - Backend
+cd backend && npm run dev
+
+# Terminal 2 - Frontend  
+cd frontend && npm run dev
+```
+
+### 🌐 Access the Application
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3001
+
+## 📖 How to Use
+
+### 1. Generate Flashcards
+- Paste medical text into the input area
+- Click "Generate Flashcards"
+- Review AI-generated flashcards
+
+### 2. Save & Manage
+- Click "Save" on individual flashcards
+- Access saved cards via the sidebar menu
+- Edit or delete cards as needed
+
+### 3. Export to Anki
+- Click "Export to Anki" in the sidebar
+- Choose format (Anki .txt or JSON)
+- Download and import into Anki
+
+## 🛠️ Technology Stack
+
+### Frontend
+- **React 19** - Modern UI library with hooks
+- **TypeScript** - Type-safe development
+- **Vite** - Lightning-fast build tool
 - **Tailwind CSS** - Utility-first CSS framework
-- **DaisyUI** - Component library built on top of Tailwind CSS
+- **DaisyUI** - Beautiful component library
 
-## Backend & Database
-- **Supabase** - Backend-as-a-Service with PostgreSQL database
-- **OpenAI API** - AI integration for flashcard generation
+### Backend
+- **Node.js** - JavaScript runtime
+- **Express.js** - Web framework
+- **TypeScript** - Type-safe server development
+- **OpenAI API** - GPT-3.5-turbo integration
+- **Supabase** - PostgreSQL database
 
-## Export Format
-- **.txt files** - Simple text format for Anki import (keeping it simple)
+### Database & Storage
+- **Supabase** - PostgreSQL backend with real-time features
+- **Local Storage** - Graceful fallback when database unavailable
+- **Row Level Security** - Secure data access
 
-# Development Steps
+## ⚙️ Configuration
 
-## Phase 1: Project Setup & Basic Structure
+### OpenAI API Setup
+1. Get an API key from [OpenAI Platform](https://platform.openai.com/)
+2. Add to `backend/env.local`:
+   ```env
+   OPENAI_API_KEY=your_api_key_here
+   ```
 
-### Step 1: Initialize React Frontend
-- [ ] Create React app with Vite (faster than Create React App)
-- [ ] Set up TypeScript configuration
-- [ ] Test basic React app runs locally
-- [ ] **Checkpoint**: Verify "Hello World" displays in browser
+### Supabase Setup (Optional)
+1. Create a project at [Supabase](https://supabase.com/)
+2. Run the SQL schema from `backend/supabase-schema.sql`
+3. Add credentials to `backend/env.local`:
+   ```env
+   SUPABASE_URL=your_supabase_url
+   SUPABASE_ANON_KEY=your_supabase_key
+   ```
 
-### Step 2: Initialize Node.js Backend
-- [ ] Create Express.js server
-- [ ] Set up basic API routes structure
-- [ ] Add CORS middleware for frontend communication
-- [ ] **Checkpoint**: Test API endpoint returns JSON response
+## 📚 Documentation
 
-### Step 3: Connect Frontend to Backend
-- [ ] Install axios for API calls
-- [ ] Create API service layer
-- [ ] Test frontend can communicate with backend
-- [ ] **Checkpoint**: Frontend successfully calls backend API
+- 📋 [Development Plan](DEVELOPMENT_PLAN.md) - Detailed development roadmap
+- 🗄️ [Supabase Setup](SUPABASE_SETUP.md) - Database configuration guide  
+- 📤 [Anki Export Guide](ANKI_EXPORT_GUIDE.md) - Export and import instructions
 
-## Phase 2: Styling & UI Foundation
+## 🏗️ Project Structure
 
-### Step 4: Install Tailwind CSS + DaisyUI
-- [ ] Install and configure Tailwind CSS
-- [ ] Install DaisyUI component library
-- [ ] Create basic layout with header, main content, sidebar
-- [ ] **Checkpoint**: Verify styling works and components render
+```
+c2c-flashcard-generator/
+├── frontend/                 # React frontend
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   ├── services/        # API services
+│   │   └── App.tsx         # Main app component
+│   ├── package.json
+│   └── tailwind.config.js
+├── backend/                 # Node.js backend
+│   ├── src/
+│   │   ├── server.ts       # Express server
+│   │   └── services/       # Database services
+│   ├── supabase-schema.sql # Database schema
+│   └── package.json
+├── README.MD               # This file
+├── DEVELOPMENT_PLAN.md     # Development roadmap
+├── SUPABASE_SETUP.md      # Database setup guide
+└── ANKI_EXPORT_GUIDE.md   # Export instructions
+```
 
-### Step 5: Create Basic UI Components
-- [ ] Text input area for medical notes
-- [ ] Generate button
-- [ ] Sidebar for saved flashcards
-- [ ] Basic flashcard display component
-- [ ] **Checkpoint**: UI looks good and is responsive
+## 🎯 API Endpoints
 
-## Phase 3: Core Functionality
+### Flashcard Generation
+- `POST /api/generate-flashcards` - Generate flashcards from text
 
-### Step 6: Supabase Database Setup
-- [ ] Create Supabase project
-- [ ] Design database schema (flashcards table)
-- [ ] Install Supabase client
-- [ ] **Checkpoint**: Can save/retrieve flashcards from database
+### Database Operations
+- `POST /api/flashcards/save` - Save flashcards to database
+- `GET /api/flashcards` - Retrieve all saved flashcards
+- `PUT /api/flashcards/:id` - Update a flashcard
+- `DELETE /api/flashcards/:id` - Delete a flashcard
+- `GET /api/flashcards/export` - Export flashcards
 
-### Step 7: OpenAI API Integration
-- [ ] Set up OpenAI API key (environment variables)
-- [ ] Create API endpoint for flashcard generation
-- [ ] Test with sample medical text
-- [ ] **Checkpoint**: AI successfully generates flashcards from text
+### Health Checks
+- `GET /` - Basic API status
+- `GET /health` - Detailed health check
 
-### Step 8: Flashcard Management
-- [ ] Implement save flashcards to sidebar
-- [ ] Add edit/delete functionality
-- [ ] Create flashcard categories/tags
-- [ ] **Checkpoint**: Can manage flashcards in sidebar
+## 🤝 Contributing
 
-## Phase 4: Export Functionality
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-### Step 9: .txt File Export
-- [ ] Create export function for .txt format
-- [ ] Format flashcards for Anki import
-- [ ] Add download functionality
-- [ ] **Checkpoint**: Can export flashcards as downloadable .txt file
+## 📄 License
 
-### Step 10: Testing & Polish
-- [ ] Test with real medical text samples
-- [ ] Add error handling and validation
-- [ ] Improve UI/UX based on testing
-- [ ] **Checkpoint**: App works end-to-end with real data
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Phase 5: Deployment
+## 🆘 Support
 
-### Step 11: Production Setup
-- [ ] Set up environment variables for production
-- [ ] Deploy backend to hosting service (Railway/Render)
-- [ ] Deploy frontend to Vercel/Netlify
-- [ ] **Checkpoint**: App is live and accessible online
+If you encounter any issues:
 
-## Testing Checkpoints
-Each step includes a checkpoint to verify functionality before moving to the next step. This ensures we catch issues early and maintain working code throughout development.
+1. 📖 Check the documentation first
+2. 🔍 Review browser console logs
+3. ✅ Ensure all dependencies are installed
+4. 🔑 Verify environment variables are set correctly
+5. 🐛 Open an issue on GitHub
 
-## Next Step
-Ready to start with **Step 1: Initialize React Frontend**?
+## 🙏 Acknowledgments
+
+- [OpenAI](https://openai.com/) for the powerful AI API
+- [Supabase](https://supabase.com/) for the database backend
+- [Tailwind CSS](https://tailwindcss.com/) and [DaisyUI](https://daisyui.com/) for the UI framework
+- [Anki](https://apps.ankiweb.net/) for the flashcard application
+
+---
+
+**Built with ❤️ for medical students and professionals**
